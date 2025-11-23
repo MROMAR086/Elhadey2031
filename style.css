@@ -1,66 +1,404 @@
-    body { 
-        font-family: Arial, sans-serif; 
-        margin: 0; 
-        padding: 0; 
-        background: #f4f4f4; 
-    }
+/* =========================
+   Base Styles
+========================= */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+  background: #f9fafe;
+  color: #1a2935;
+}
 
-    header { 
-        background: #333; 
-        color: white; 
-        padding: 1rem; 
-        text-align: center; 
-    }
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
 
-    nav button { 
-        background: #555; 
-        color: white; 
-        border: none; 
-        padding: 0.5rem 1rem; 
-        margin: 0 0.5rem; 
-        cursor: pointer; 
-    }
+/* =========================
+   Header
+========================= */
+.site-header {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
-    nav button:hover { 
-        background: #777; 
-    }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
-    section { 
-        display: none; 
-        padding: 1rem; 
-        max-width: 1200px; 
-        margin: 0 auto; 
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    section.active { 
-        display: block; 
-    }
+.logo-mark {
+  background: #0d6efd;
+  color: #fff;
+  font-weight: bold;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 24px;
+}
 
-    .product-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-        gap: 1rem; 
-    }
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+}
 
-    .product { 
-        border: 1px solid #ddd; 
-        padding: 1rem; 
-        text-align: center; 
-        background: white; 
-    }
+.brand-tag {
+  font-size: 14px;
+  color: #5a7184;
+}
 
-    button { 
-        background: #28a745; 
-        color: white; 
-        border: none; 
-        padding: 0.5rem; 
-        cursor: pointer; 
-    }
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+}
 
-    button:hover { 
-        background: #218838; 
-    }
+.main-nav a {
+  text-decoration: none;
+  color: #1a2935;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
 
-    #cart { 
-        background: #f9f9f9; 
-    }
+.main-nav a:hover {
+  background: #eef4ff;
+}
+
+.actions .cart-btn {
+  background: #0d6efd;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* =========================
+   Hero
+========================= */
+.hero-full {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d6efd, #1e90ff);
+  color: #fff;
+  text-align: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.hero-full h1 {
+  font-size: 60px;
+  margin-bottom: 12px;
+}
+
+.hero-full p {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+/* =========================
+   Section & Products
+========================= */
+.section {
+  margin-top: 60px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.controls select,
+.controls input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d6e7fb;
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(8, 32, 70, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(8, 32, 70, 0.08);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f5f8ff;
+}
+
+.card h4 {
+  margin: 12px 0 8px;
+  font-size: 18px;
+  color: #1a2935;
+}
+
+.price {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s;
+}
+
+.btn.primary {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.btn.outline {
+  background: #fff;
+  border: 2px solid #0d6efd;
+  color: #0d6efd;
+}
+
+.btn.primary:hover {
+  background: #084eb5;
+}
+
+.btn.outline:hover {
+  background: #eef4ff;
+}
+
+/* =========================
+   Cart Panel
+========================= */
+.cart-panel {
+  position: fixed;
+  top: 80px;
+  right: -360px; /* hidden by default */
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: -4px 8px 30px rgba(0, 0, 0, 0.1);
+  transition: right 0.4s;
+  z-index: 200;
+}
+
+.cart-panel.open {
+  right: 20px;
+}
+
+.cart-panel h3 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.cart-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cartItems .cart-item {
+  margin-bottom: 16px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================
+   Modal
+========================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.modal-dialog {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 800px;
+  width: 90%;
+  display: flex;
+  gap: 24px;
+}
+
+.modal-dialog img {
+  width: 300px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f5f8ff;
+}
+
+.modal-body {
+  flex: 1;
+}
+
+.modal-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-actions input[type="number"] {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid #d6e7fb;
+  border-radius: 6px;
+}
+
+.modal-actions .btn {
+  padding: 10px 14px;
+}
+
+/* =========================
+   Contact Form
+========================= */
+#contactForm {
+  max-width: 400px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#contactForm label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1a2935;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6e7fb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Cairo', sans-serif;
+  resize: vertical;
+}
+
+#contactForm button {
+  padding: 12px;
+  font-size: 16px;
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+#contactForm button:hover {
+  background: #084eb5;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 900px) {
+  .hero-full h1 { font-size: 48px; }
+  .hero-full p { font-size: 18px; }
+}
+
+@media (max-width: 768px) {
+  .cart-panel {
+    width: 100%;
+    right: -100%;
+    top: 0;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .cart-panel.open {
+    right: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card img {
+    height: 200px;
+  }
+
+  .hero-full h1 {
+    font-size: 36px;
+  }
+
+  .hero-full p {
+    font-size: 16px;
+  }
+
+  .modal-dialog img {
+    width: 100%;
+    height: auto;
+  }
+
+  #contactForm {
+    margin: 15px;
+    gap: 10px;
+  }
+
+  #contactForm button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
